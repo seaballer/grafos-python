@@ -1,4 +1,13 @@
-def BFS(listaAdj:dict, v):
+def bfs(listaAdj:dict, v):
+    """
+    Obtém a ordem de visita dos vértices a partir de uma lista de adjacências
+    através do algoritmo de busca em largura.
+
+    :param dict listaAdj: Lista de adjacências do grafo.
+    :param v: Vértice inicial da busca.
+
+    :returns list: Lista com a ordem de visita dos vértices.
+    """
     Q = []
     S = []
     Q.append(v)
@@ -9,7 +18,7 @@ def BFS(listaAdj:dict, v):
             if adj not in Q and adj not in S:
                 Q.append(adj)
         S.append(v)
-    
+
     for v in listaAdj:
         if v not in S:
             S.append(v)
@@ -19,27 +28,52 @@ def BFS(listaAdj:dict, v):
 
     return S
 
-def recursaoDFS(listaAdj:dict, v, V:list):
+def _dfs_recursivo(listaAdj:dict, v, V:list):
+    """
+    Realiza a visita recursiva de um componente do grafo.
+
+    :param dict listaAdj: Lista de adjacências do grafo.
+    :param v: Vértice atual.
+    :param list V: Lista com os vértices visitados.
+    """
     V.append(v)
     for adj in listaAdj[v]:
         if adj not in V:
-            recursaoDFS(listaAdj, adj, V)
+            _dfs_recursivo(listaAdj, adj, V)
 
-def DFSRec(listaAdj:dict, v):
+def dfs_recursivo(listaAdj:dict, v):
+    """
+    Obtém a ordem de visita dos vértices a partir de uma lista de adjacências
+    através do algoritmo de busca em profundidade recursivo.
+
+    :param dict listaAdj: Lista de adjacências do grafo.
+    :param v: Vértice inicial da busca.
+
+    :returns list: Lista com a ordem de visita dos vértices.
+    """
     V = []
-    recursaoDFS(listaAdj, v, V)
+    _dfs_recursivo(listaAdj, v, V)
 
     for v in listaAdj:
         if v not in V:
-            recursaoDFS(listaAdj, v, V)
-    
-    print(V)
+            _dfs_recursivo(listaAdj, v, V)
 
-def DFSIt(listaAdj:dict, v):
+    return V
+
+def dfs_iterativo(listaAdj:dict, v):
+    """
+    Obtém a ordem de visita dos vértices a partir de uma lista de adjacências
+    através do algoritmo de busca em profundidade iterativo.
+
+    :param dict listaAdj: Lista de adjacências do grafo.
+    :param v: Vértice inicial da busca.
+
+    :returns list: Lista com a ordem de visita dos vértices.
+    """
     id = [n for n in listaAdj]
     V = []
     S = [v]
-    
+
     while id:
         while S:
             v = S[-1]
@@ -50,13 +84,9 @@ def DFSIt(listaAdj:dict, v):
                 S.append(adj[0])
             else:
                 S.pop(-1)
-        
+
         id = [i for i in id if i not in V] #id - V
         if id:
             S.append(id[0])
-    
-    print(V)
 
-if __name__ == "__main__":
-    #BFS({0: [2, 4], 1: [2, 4], 2: [0, 1, 4], 3: [], 4: [0, 1, 2, 5, 6], 5: [4, 6], 6: [4, 5]}, 0)
-    DFSRec({0: [1, 2, 6], 1: [0, 3, 4], 2: [0, 6, 7], 3: [1, 4, 5], 4: [1, 3, 5], 5: [3, 4], 6: [0, 2, 7], 7: [2, 6]}, 0)
+    return V
